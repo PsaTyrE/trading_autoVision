@@ -235,6 +235,18 @@ def manage(t, ex, st):
             record_close(t, sym, rec)
             st.pop(sym, None)
             continue
+        # sync dari exchange: qty/entry bisa beda dari angka pra-order (pembulatan, slippage)
+        try:
+            ex_qty = abs(float(p.get("contracts") or 0))
+            ex_entry = float(p.get("entryPrice") or 0)
+            if ex_qty > 0 and abs(ex_qty - float(rec.get("qty") or 0)) > 1e-9:
+                log("%s: sync qty %s -> %s (exchange)" % (base, rec.get("qty"), ex_qty))
+                rec["qty"] = ex_qty
+            if ex_entry > 0 and abs(ex_entry - float(rec.get("entry") or 0)) > 1e-12:
+                log("%s: sync entry %.8g -> %.8g (exchange)" % (base, rec.get("entry"), ex_entry))
+                rec["entry"] = ex_entry
+        except Exception as e:
+            log("%s: sync gagal (%s)" % (base, str(e)[:50]))
         r = rec["r"]
         age_d = (time.time() - rec["opened"]) / 86400
         if age_d >= HOLD_DAYS:
