@@ -577,3 +577,38 @@ Satu rule dipilih hanya kalau lulus kriteria. Ambang tidak boleh digeser
 - Fee 0,06% per sisi (0,12% round-trip), sama dengan backtest #7/#8.
 - Exit: ladder TP 1.0/1.2/1.4/1.7R (26/24/22/18%) + runner 10%, SL 2xATR.
 - Split: per simbol, 60% bar terlama IN, 40% terbaru OUT.
+
+### HASIL UJI #9 — 2026-12-10 15:01 WIB
+
+Data: 22 koin, 1D, bar tutup, n=**413 sinyal** yang lolos MAX_EXT 0.10.
+
+```
+BUCKET          n    exp       WR     PF
+A <=0.10       89   +0.238R   60.7%  1.60
+B 0.10-0.20   108   +0.272R   59.3%  1.73
+C 0.20-0.30    81   +0.122R   51.9%  1.27
+D >0.30       135   +0.228R   59.3%  1.57
+BASELINE      413   +0.221R   58.1%  1.55
+```
+
+Kriteria 1 (mekanisme monoton A>=B>=C>=D): **GAGAL** — B terbaik, D pulih ke +0.228R
+setelah C jatuh. Wick besar bukan pertanda buruk.
+
+```
+RULE            IN delta    OUT delta   sisa sinyal   VERDICT
+tolak >0.20     +0.004      +0.095      47.7%         GAGAL (sisa <55%, IN delta <0.030)
+tolak >0.30     +0.009      -0.022      67.3%         GAGAL (delta dua sisi)
+tolak >0.40     -0.025      -0.019      79.4%         GAGAL (delta negatif dua sisi)
+```
+
+**VERDICT: DICABUT PERMANEN.** Tidak diperbaiki, tidak digeser ambangnya,
+tidak diuji ulang dengan bucket baru. Sesuai aturan pre-register.
+
+**Implikasi:** kekhawatiran "entry di pucuk / wick rejection jelek" TIDAK terbukti.
+Candle TRUST 10/12 (wick 0.4941) masuk bucket D yang exp-nya +0.228R, di atas
+baseline +0.221R. Entry TRUST tetap sah menurut aturan.
+
+**Catatan kejujuran:** baseline n=413 exp +0.221R lebih tinggi dari backtest 1D
+awal (+0.135R). Selisih ini belum dijelaskan — kemungkinan karena filter MAX_EXT
+sudah membuang ekor buruk plus periode data berbeda. Tidak dijadikan klaim edge baru
+sampai sampel live 20 trade terkumpul.
