@@ -526,3 +526,54 @@ dikunci di kriteria, bukan karena narasinya rapi.
 
 **Rollback:** set `MAX_EXT = 9.99` di kode untuk menonaktifkan (semua breakout
 lolos). Evaluasi ulang setelah 20 trade 1D closed.
+
+---
+
+## KANDIDAT #9 — Filter wick rejection 1D (upper wick ratio)
+
+**Status:** PRE-REGISTER (dikunci sebelum hasil diketahui)
+**Tanggal daftar:** 2026-12-10 14:25 WIB
+**Pemicu:** entry TRUST 10/12 07:10 — candle sinyal close 0.07672, high 0.08768,
+low 0.06550 -> close 12,5% di bawah high candle, volume 20,96x rata-rata 20 hari.
+Upper wick ratio = (high-close)/(high-low) = 0.4941. Dicurigai pola blow-off
+(naik lalu ditolak) yang tidak tertangkap MAX_EXT karena close masih dekat high20.
+
+### Definisi metrik (dikunci)
+    upper_wick_ratio = (high - close) / (high - low)
+pada candle sinyal 1D yang sudah tutup. Jika high == low, sinyal dilewati.
+
+### Bucket analisis (dikunci)
+    A: ratio <= 0.10   (close di 10% teratas range)
+    B: ratio 0.10-0.20
+    C: ratio 0.20-0.30
+    D: ratio > 0.30
+
+### Rule yang diuji (dikunci, tiga ambang — tidak boleh ditambah setelah lihat hasil)
+    R1: tolak ratio > 0.20
+    R2: tolak ratio > 0.30
+    R3: tolak ratio > 0.40
+Satu rule dipilih hanya kalau lulus kriteria. Ambang tidak boleh digeser
+0.05 saja untuk mencari hasil lebih baik.
+
+### Kriteria lulus (dikunci, semua wajib)
+1. MEKANISME: exp per bucket harus monoton turun dari A ke D (A >= B >= C >= D).
+   Kalau tidak monoton, kandidat GUGUR walau angka rule terlihat bagus
+   (pelajaran #7: lulus angka, mekanisme salah -> tidak dipasang).
+2. IN-SAMPLE (60% bar terlama per simbol): rule_exp > base_exp, n_rule >= 50.
+3. OUT-OF-SAMPLE (40% bar terbaru per simbol): rule_exp > base_exp, n_rule >= 30.
+4. Delta exp minimal +0.030R di KEDUA sisi.
+5. Sinyal yang tersisa setelah filter >= 55% dari baseline (filter tidak boleh
+   membunuh mayoritas sinyal).
+
+### Konsekuensi (dikunci)
+- Lulus semua -> pasang sebagai `MAX_WICK = <ambang>` di `daily_breakout.py`,
+  selftest wajib, hasil dicatat di entri ini.
+- Gagal satu kriteria -> DICABUT PERMANEN. Tidak diperbaiki, tidak digeser
+  ambangnya, tidak diuji ulang dengan bucket baru.
+
+### Data uji (dikunci)
+- Universe: 22 koin yang sama dengan `build_universe()`.
+- Timeframe 1D, bar yang sudah tutup (buang candle berjalan).
+- Fee 0,06% per sisi (0,12% round-trip), sama dengan backtest #7/#8.
+- Exit: ladder TP 1.0/1.2/1.4/1.7R (26/24/22/18%) + runner 10%, SL 2xATR.
+- Split: per simbol, 60% bar terlama IN, 40% terbaru OUT.
