@@ -187,6 +187,7 @@ def signal(d, i=-1):
 
     return side, {
         "atr": atr,
+        "bar_pos": float((c - l) / (h - l)) if h > l else 0.5,
         "close": c,
         "vol_ratio": vr,
         "bar_ts": int(d.t.iloc[i]),

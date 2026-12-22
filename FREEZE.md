@@ -409,3 +409,10 @@ terbukti (+0,18R) jadi tidak terbaca.
 - Netral (0..+0,05R): tetap 1%, lanjut 20 trade lagi.
 
 **Rollback instan:** `MOM_SLEEVE=0` di `.env`, tanpa ubah kode.
+
+## Pre-register #6 — Guard PUCUK (2026-12-23)
+- Aturan: tolak LONG bila posisi harga dalam bar 4h >= 80%; tolak SHORT bila <= 20%.
+- Dasar: 49 entry ber-R, 2026-11-20..12-22: >=80% n=13 exp -0.06R WR 46%; <80% n=36 exp +0.26R WR 69%.
+- Penilaian: 20 trade penuh (bukan baris parsial) mulai 2026-12-23, CFG_TAG v4-2026-12-23.
+- Lulus bila exp >= +0.05R net dan WR >= 55%. Gagal bila exp < 0 -> rollback PUCUK_GUARD=0.
+- Rollback: set PUCUK_GUARD=0 di .env, restart tidak perlu (dibaca tiap siklus).

@@ -115,7 +115,7 @@ LADDER_WEIGHTS = [0.50, 0.25, 0.15]
 LADDER_RUNNER_PCT = 0.10          # porsi qty yang tidak dipasangi TP
 TIME_STOP_H = float(os.getenv("TIME_STOP_H", "24"))  # jam; 0 = mati
 TIME_STOP_MIN_R = 0.5             # wajib pernah sentuh 0,5R sebelum batas ini
-CFG_TAG = "v3-2026-11-20"           # penanda paket aturan; dipakai saat evaluasi
+CFG_TAG = "v4-2026-12-23"           # penanda paket aturan; dipakai saat evaluasi
 REARM_MAX_TRIES = 3               # batas percobaan re-arm per posisi
 TP_DUP_TOL = 2e-4                 # toleransi harga saat cek "order TP ini sudah ada?"
 NEWS_TAG_TITLE_WINDOW_MIN = 180   # judul berita cuma ditempel kalau |menit| <= ini
@@ -1547,6 +1547,15 @@ def scan_and_enter(t):
 
                 meta["tf"] = _tf
                 meta["risk_mult"] = _mult
+                try:
+                    _d4p = _ctx.get("4h")
+                    if _d4p is not None and len(_d4p) >= 3:
+                        _h4 = float(_d4p.h.iloc[-2])
+                        _l4 = float(_d4p.l.iloc[-2])
+                        _c4p = float(_d4p.c.iloc[-2])
+                        meta["bar_pos4h"] = ((_c4p - _l4) / (_h4 - _l4)) if _h4 > _l4 else 0.5
+                except Exception:
+                    pass
 
                 # --- KONFIRMASI VOLUME BAR 4h (pre-register 2026-11-08) ---
                 # Data 37 trade: volume bar 4h < 0,6x rata-rata 20 bar -> WR 31%, exp -0,10R.
@@ -1698,6 +1707,20 @@ def scan_and_enter(t):
             if side_str == "SHORT" and _smc_sweep == "bullish_liquidity_sweep":
                 log(f"ORCHESTRATOR HARD VETO: {sym} SHORT rejected - sweep low rejection detected")
                 continue
+            # --- GUARD PUCUK (pre-register 2026-12-23) ---
+            # Entry di 20% teratas bar 4h (LONG) / terbawah (SHORT) = telat, harga
+            # sudah jalan. Data 49 entry: >=80% exp -0.06R, <80% exp +0.26R.
+            try:
+                _bp = meta.get("bar_pos4h", meta.get("bar_pos", 0.5))
+                if _bp is not None and str(os.getenv("PUCUK_GUARD", "1")).strip() != "0":
+                    if side_str == "LONG" and float(_bp) >= 0.80:
+                        log(f"ORCHESTRATOR HARD VETO: {sym} LONG rejected - PUCUK (bar4h pos {float(_bp):.0%})")
+                        continue
+                    if side_str == "SHORT" and float(_bp) <= 0.20:
+                        log(f"ORCHESTRATOR HARD VETO: {sym} SHORT rejected - PUCUK (bar4h pos {float(_bp):.0%})")
+                        continue
+            except Exception:
+                pass
 
             # HARD FILTER LINTAS TF: RSI 1h wajib tidak jenuh.
             # Veto RSI lama cuma pakai TF sinyal -> sinyal 4h lolos walau 1h vertikal

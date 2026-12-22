@@ -1,8 +1,9 @@
 {
-  "day_key": "2026-11-20",
-  "day_entries": 2,
-  "last_signal_ts": 1795190400000,
+  "day_key": "2026-12-22",
+  "day_entries": 3,
+  "last_signal_ts": 1797937200000,
   "closed_syms": [
+    "1000PEPE/USDT:USDT",
     "AAVE/USDT:USDT",
     "ANTHROPIC/USDT:USDT",
     "APR/USDT:USDT",
@@ -14,13 +15,19 @@
     "ENA/USDT:USDT",
     "GOOGL/USDT:USDT",
     "GTC/USDT:USDT",
+    "HYPE/USDT:USDT",
     "INJ/USDT:USDT",
     "IOST/USDT:USDT",
     "JCT/USDT:USDT",
     "MSTR/USDT:USDT",
     "PIPPIN/USDT:USDT",
     "Q/USDT:USDT",
+    "SNDK/USDT:USDT",
+    "SOXS/USDT:USDT",
+    "SPCX/USDT:USDT",
     "STRK/USDT:USDT",
+    "TQQQ/USDT:USDT",
+    "TRUST/USDT:USDT",
     "UNI/USDT:USDT",
     "WIF/USDT:USDT",
     "WLD/USDT:USDT",
@@ -30,10 +37,6 @@
   ],
   "active_trades": {},
   "excursions": {
-    "BNB/USDT:USDT": {
-      "mfe_pct": 0.513,
-      "mae_pct": -0.312
-    },
     "DOOD/USDT:USDT": {
       "mfe_pct": 0.863,
       "mae_pct": -1.841
@@ -45,7 +48,7 @@
     "Average Hourly Earnings m/m": 1793988009,
     "FOMC Member Waller Speaks": 1794317408
   },
-  "last_entry_ts": 1795194166.8955553,
+  "last_entry_ts": 1797943963.544286,
   "recon_ids": {
     "INJ/USDT:USDT": [
       "816757713",
@@ -124,7 +127,11 @@
       "1781369405",
       "1781369406",
       "1781369407",
-      "1781369408"
+      "1781369408",
+      "2031573086",
+      "2032107775",
+      "2037279797",
+      "2037657162"
     ],
     "STRK/USDT:USDT": [
       "301512386",
@@ -132,7 +139,12 @@
       "301557752",
       "301559535",
       "301561946",
-      "301562964"
+      "301562964",
+      "355813365",
+      "355844424",
+      "355855756",
+      "355896378",
+      "355916495"
     ],
     "Q/USDT:USDT": [
       "293186593",
@@ -154,7 +166,9 @@
       "84595989",
       "84675600",
       "84978534",
-      "85208822"
+      "85208822",
+      "112208745",
+      "112249276"
     ],
     "XAG/USDT:USDT": [
       "154743328",
@@ -175,6 +189,44 @@
     "GOOGL/USDT:USDT": [
       "38103544",
       "38234714"
+    ],
+    "TRUST/USDT:USDT": [
+      "78580897"
+    ],
+    "TQQQ/USDT:USDT": [
+      "33641484",
+      "33646852"
+    ],
+    "1000PEPE/USDT:USDT": [
+      "2967648846",
+      "2968785583",
+      "2968904271",
+      "2968954292",
+      "2968982028"
+    ],
+    "BNB/USDT:USDT": [
+      "2364171425",
+      "2364984747",
+      "2364984748"
+    ],
+    "SOXS/USDT:USDT": [
+      "173772865",
+      "173796186"
+    ],
+    "HYPE/USDT:USDT": [
+      "956958255",
+      "957978331"
+    ],
+    "SNDK/USDT:USDT": [
+      "638699278",
+      "638934782",
+      "638934783"
+    ],
+    "SPCX/USDT:USDT": [
+      "254485732",
+      "254733586",
+      "254733587",
+      "254733588"
     ]
   },
   "recon_funding": {
@@ -186,16 +238,24 @@
     "UNI/USDT:USDT": -0.00139736,
     "WLD/USDT:USDT": 0.0,
     "WIF/USDT:USDT": -0.00102672,
-    "ZEC/USDT:USDT": 0.00429066,
+    "ZEC/USDT:USDT": 0.0,
     "STRK/USDT:USDT": 0.0,
     "Q/USDT:USDT": 0.11577575,
     "ANTHROPIC/USDT:USDT": -0.00139947,
     "AAVE/USDT:USDT": -0.00089389,
-    "MSTR/USDT:USDT": -0.00471581,
+    "MSTR/USDT:USDT": 0.0,
     "XAG/USDT:USDT": 0.0,
     "CRCL/USDT:USDT": -0.00255515,
     "PIPPIN/USDT:USDT": 0.0,
-    "GOOGL/USDT:USDT": 0.0
+    "GOOGL/USDT:USDT": 0.0,
+    "TRUST/USDT:USDT": 0.03315215,
+    "TQQQ/USDT:USDT": 0.0,
+    "1000PEPE/USDT:USDT": 0.0010813,
+    "BNB/USDT:USDT": -0.00469523,
+    "SOXS/USDT:USDT": 0.0,
+    "HYPE/USDT:USDT": 0.00322644,
+    "SNDK/USDT:USDT": 0.0,
+    "SPCX/USDT:USDT": 0.0
   },
   "active_trade": null
 }
