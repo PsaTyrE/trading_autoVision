@@ -862,12 +862,30 @@ def sweep_orphan_orders(t):
     n = 0
     try:
         with contextlib.redirect_stdout(sys.stderr):
-            for sym in {o["symbol"] for o in t.exchange.fetch_open_orders()} - held_syms:
-                try:
-                    t.cancel_all_orders(sym)
-                    n += 1
-                except Exception:
-                    pass
+            _orders = list(t.exchange.fetch_open_orders())
+        _by_sym = {}
+        for _o in _orders:
+            _by_sym.setdefault(_o.get("symbol"), []).append(_o)
+        for sym, _os in _by_sym.items():
+            if sym in held_syms:
+                continue
+            _man = [o for o in _os if str(o.get("clientOrderId") or "").startswith("MAN")]
+            if _man:
+                # order niat manual (limit menunggu retest) - jangan dibunuh
+                for _o in _os:
+                    if _o in _man:
+                        continue
+                    try:
+                        t.cancel_order(_o["id"], sym)
+                        n += 1
+                    except Exception:
+                        pass
+                continue
+            try:
+                t.cancel_all_orders(sym)
+                n += 1
+            except Exception:
+                pass
     except Exception as e:
         log(f"orphan sweep: cancel error {e}")
     if n:
