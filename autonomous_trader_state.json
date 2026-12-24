@@ -1,7 +1,7 @@
 {
-  "day_key": "2026-12-22",
-  "day_entries": 3,
-  "last_signal_ts": 1797937200000,
+  "day_key": "2026-12-24",
+  "day_entries": 0,
+  "last_signal_ts": 1797991200000,
   "closed_syms": [
     "1000PEPE/USDT:USDT",
     "AAVE/USDT:USDT",
@@ -20,8 +20,10 @@
     "IOST/USDT:USDT",
     "JCT/USDT:USDT",
     "MSTR/USDT:USDT",
+    "NEAR/USDT:USDT",
     "PIPPIN/USDT:USDT",
     "Q/USDT:USDT",
+    "SKHYNIX/USDT:USDT",
     "SNDK/USDT:USDT",
     "SOXS/USDT:USDT",
     "SPCX/USDT:USDT",
@@ -48,7 +50,7 @@
     "Average Hourly Earnings m/m": 1793988009,
     "FOMC Member Waller Speaks": 1794317408
   },
-  "last_entry_ts": 1797943963.544286,
+  "last_entry_ts": 1797996408.6534028,
   "recon_ids": {
     "INJ/USDT:USDT": [
       "816757713",
@@ -227,6 +229,14 @@
       "254733586",
       "254733587",
       "254733588"
+    ],
+    "SKHYNIX/USDT:USDT": [
+      "460773828",
+      "461317640"
+    ],
+    "NEAR/USDT:USDT": [
+      "1196958508",
+      "1197568678"
     ]
   },
   "recon_funding": {
@@ -255,7 +265,9 @@
     "SOXS/USDT:USDT": 0.0,
     "HYPE/USDT:USDT": 0.00322644,
     "SNDK/USDT:USDT": 0.0,
-    "SPCX/USDT:USDT": 0.0
+    "SPCX/USDT:USDT": 0.0,
+    "SKHYNIX/USDT:USDT": 0.0,
+    "NEAR/USDT:USDT": -0.00437834
   },
   "active_trade": null
 }
